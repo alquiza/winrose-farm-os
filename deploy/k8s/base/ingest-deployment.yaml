@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: winrose-go-ingest
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: winrose-go-ingest
+  template:
+    metadata:
+      labels:
+        app: winrose-go-ingest
+    spec:
+      containers:
+        - name: ingest
+          image: ghcr.io/example/winrose-go-ingest:0.1.0
+          ports:
+            - containerPort: 8445
+          readinessProbe:
+            httpGet:
+              path: /v1/telemetry
+              port: 8445
