@@ -1,0 +1,13 @@
+---
+- name: Baseline WinRose Farm OS edge monitoring directories
+  hosts: edge_nodes
+  gather_facts: false
+  tasks:
+    - name: Ensure telemetry and spool directories exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: "0750"
+      loop:
+        - /var/lib/winrose-env/spool
+        - /var/log/winrose-env
