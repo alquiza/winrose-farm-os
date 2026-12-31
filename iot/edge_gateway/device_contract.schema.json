@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WinRoseEdgeTelemetry",
+  "type": "object",
+  "required": ["device_id", "zone", "seq_no", "timestamp"],
+  "properties": {
+    "device_id": { "type": "string", "minLength": 1 },
+    "zone": { "type": "string", "enum": ["indoor", "outdoor", "barn", "orchard"] },
+    "seq_no": { "type": "integer", "minimum": 0 },
+    "timestamp": { "type": "string" },
+    "temp_c": { "type": "number" },
+    "humidity": { "type": "number" }
+  }
+}

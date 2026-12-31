@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: winrose-env-ingest
+  namespace: winrose-farm-os
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: winrose-env-ingest
+  template:
+    metadata:
+      labels:
+        app: winrose-env-ingest
+    spec:
+      containers:
+        - name: ingest
+          image: ghcr.io/alquiza/winrose-farm-os-ingest:latest
+          env:
+            - name: EDGE_OFFLINE_BUFFER
+              value: "true"
