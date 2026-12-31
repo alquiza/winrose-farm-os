@@ -1,11 +1,6 @@
 __pycache__/
 *.pyc
-*.pyo
-*.db
-*.db-wal
-*.db-shm
-*.pem
-*.key
-*.log
 .env
-.venv/
+*.key
+*.json
+!tests/
