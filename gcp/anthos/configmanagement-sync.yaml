@@ -1,0 +1,12 @@
+apiVersion: configmanagement.gke.io/v1
+kind: ConfigManagement
+metadata:
+  name: config-management
+spec:
+  clusterName: winrose-edge-anthos
+  enableConfigSync: true
+  git:
+    syncRepo: https://github.com/alquiza/winrose-farm-os.git
+    syncBranch: main
+    policyDir: k8s/winrose-farm-os
+    secretType: none
